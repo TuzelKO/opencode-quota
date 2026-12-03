@@ -162,10 +162,13 @@ export default {
           providers: Report[]
         }
         const report = result.providers.find((item) => item.providerID === providerID)
-        if (report) {
-          setReports((prev) => ({ ...prev, [providerID]: report }))
-          notify(providerID, report.windows)
-        }
+        setReports((prev) => {
+          const next = { ...prev }
+          if (report) next[providerID] = report
+          else delete next[providerID]
+          return next
+        })
+        if (report) notify(providerID, report.windows)
       } catch {
         // Keep the last numbers; the next tick retries.
       } finally {
@@ -214,7 +217,7 @@ export default {
 
     const providerOrder = () => {
       const current = context.ui.model.current()?.providerID
-      const available = KNOWN.filter((id) => id === current || reports()[id] !== undefined)
+      const available = KNOWN.filter((id) => (id === GO ? id === current : reports()[id] !== undefined))
       return [...available].sort((leftID, rightID) => {
         if (leftID === current) return -1
         if (rightID === current) return 1

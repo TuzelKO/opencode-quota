@@ -89,14 +89,17 @@ export default Plugin.define({
         const selected = only ? sources.filter((source) => source.integrationID === only) : sources
 
         for (const source of selected) {
+          let report: Report
+          const credential = await credentialFor(ctx as unknown as CredentialSource, source.integrationID)
+          if (!credential.connected) {
+            cache.delete(source.integrationID)
+            continue
+          }
           const cached = cache.get(source.integrationID)
           if (!force && cached && now - cached.fetchedAt < TTL) {
             providers.push(cached)
             continue
           }
-          let report: Report
-          const credential = await credentialFor(ctx as unknown as CredentialSource, source.integrationID)
-          if (!credential.connected) continue
           if (!credential.key) {
             report = {
               providerID: source.integrationID,

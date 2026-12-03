@@ -278,7 +278,12 @@ export default Plugin.define({
       try {
         const result = (await ctx.client.rpc(Quota).usage({ providerID, force })) as { providers: Report[] }
         const report = result.providers.find((item) => item.providerID === providerID)
-        if (report) setReports((prev) => ({ ...prev, [providerID]: report }))
+        setReports((prev) => {
+          const next = { ...prev }
+          if (report) next[providerID] = report
+          else delete next[providerID]
+          return next
+        })
       } catch {
         // The server part may not be loaded yet; the next tick retries.
       } finally {
