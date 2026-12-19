@@ -1,0 +1,22 @@
+{
+  "tab.title": "配額",
+  "menu.title": "服務商配額",
+  "ring.title": "{{provider}} · 已使用 {{percent}}% · {{time}} 後重設",
+  "ring.none": "此服務商沒有配額資料",
+  "window.5h": "5 小時",
+  "window.week": "每週",
+  "window.month": "每月",
+  "window.topup": "加值包",
+  "window.used": "{{used}} / {{limit}}",
+  "left.days": "{{days}} 天 {{hours}} 小時",
+  "left.hours": "{{hours}} 小時 {{minutes}} 分鐘",
+  "left.minutes": "{{minutes}} 分鐘",
+  "left.now": "現在",
+  "refresh": "重新整理",
+  "refreshing": "重新整理中…",
+  "updated.now": "剛剛更新",
+  "updated.ago": "{{time}} 前更新",
+  "error": "無法使用：{{message}}",
+  "error.noCredential": "此服務商沒有金鑰",
+  "empty": "服務商未回傳任何時間範圍"
+}

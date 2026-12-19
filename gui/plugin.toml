@@ -1,0 +1,10 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "quota"
+name = "Quota"
+version = "0.6.0"
+contract = "1.22"
+entry = "init.ts"
+description = "Spend windows of the connected providers, as a ring in the session header and a side panel."
+capabilities = ["server-rpc"]
+license = "MIT"
+homepage = "https://github.com/TuzelKO/opencode-quota#readme"

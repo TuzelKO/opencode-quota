@@ -66,9 +66,11 @@ Or straight from Git:
 opencode plugin add github:TuzelKO/opencode-quota
 ```
 
-Requires OpenCode V2. The desktop app gets the ring and the side panel; the terminal UI
-gets the footer badge and `/quota` from the same plugin entry — the TUI loads the `./tui`
-part of the plugins its server already loads.
+Requires OpenCode V2; the Desktop GUI needs OpenCode Desktop 2.6.4 or newer. The desktop
+app gets the ring and the side panel from the `gui/` part — plain TypeScript loaded directly
+from `gui/plugin.toml`, with no build step. The terminal UI gets the footer badge and
+`/quota` from the same plugin entry — the TUI loads the `./tui` part of the plugins its
+server already loads.
 
 ## 💻 Terminal UI
 
@@ -100,7 +102,8 @@ localized.
   stores in the integration. Answers are cached for five minutes.
 - A provider with no connection is skipped entirely. A connected provider that fails keeps
   its last numbers and shows the error instead of disappearing.
-- The desktop GUI plugin API is experimental; the plugin uses only documented surfaces.
+- The desktop GUI targets plugin contract 1.22 and loads straight from `gui/plugin.toml`
+  without bundling.
 
 ## 📝 Notes
 

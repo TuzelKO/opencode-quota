@@ -1,0 +1,22 @@
+{
+  "tab.title": "Лимиты",
+  "menu.title": "Лимиты провайдера",
+  "ring.title": "{{provider}} · использовано {{percent}}% · сброс через {{time}}",
+  "ring.none": "Нет данных о лимитах этого провайдера",
+  "window.5h": "5 часов",
+  "window.week": "Неделя",
+  "window.month": "Месяц",
+  "window.topup": "Пополнение",
+  "window.used": "{{used}} из {{limit}}",
+  "left.days": "{{days}} д {{hours}} ч",
+  "left.hours": "{{hours}} ч {{minutes}} мин",
+  "left.minutes": "{{minutes}} мин",
+  "left.now": "сейчас",
+  "refresh": "Обновить",
+  "refreshing": "Обновляю…",
+  "updated.now": "Обновлено только что",
+  "updated.ago": "Обновлено {{time}} назад",
+  "error": "Недоступно: {{message}}",
+  "error.noCredential": "У провайдера нет ключа",
+  "empty": "Провайдер не вернул ни одного окна"
+}

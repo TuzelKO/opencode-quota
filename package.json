@@ -1,6 +1,6 @@
 {
   "name": "@tuzelko/opencode-quota",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Spend windows of the connected providers, as a ring in the session header and a side panel.",
   "keywords": [
     "opencode",
@@ -19,22 +19,19 @@
     ".": "./index.ts",
     "./rpc": "./rpc.ts",
     "./tui": "./tui.ts",
-    "./gui-experimental": "./gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
     "index.ts",
     "probe.ts",
     "rpc.ts",
     "tui.ts",
-    "gui-experimental.cjs",
+    "gui",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build",
-    "check": "tsc --noEmit",
-    "prepare": "npm run build",
-    "prepack": "npm run build"
+    "check": "tsc --noEmit && tsc --noEmit -p gui/tsconfig.json"
   },
   "repository": {
     "type": "git",
@@ -45,13 +42,11 @@
     "url": "https://github.com/TuzelKO/opencode-quota/issues"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.5"
+    "@opencode/plugin": "2.6.4"
   },
   "devDependencies": {
     "solid-js": "^1.9.18",
-    "typescript": "^5.9.3",
-    "vite": "^8.3.5",
-    "vite-plugin-solid": "^2.11.15"
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "solid-js": ">=1.9.0"

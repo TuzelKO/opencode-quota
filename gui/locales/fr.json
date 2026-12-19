@@ -1,0 +1,22 @@
+{
+  "tab.title": "Quota",
+  "menu.title": "Quota du fournisseur",
+  "ring.title": "{{provider}} · {{percent}} % utilisé · réinitialisation dans {{time}}",
+  "ring.none": "Aucune donnée de quota pour ce fournisseur",
+  "window.5h": "5 heures",
+  "window.week": "Semaine",
+  "window.month": "Mois",
+  "window.topup": "Recharge",
+  "window.used": "{{used}} sur {{limit}}",
+  "left.days": "{{days}} j {{hours}} h",
+  "left.hours": "{{hours}} h {{minutes}} min",
+  "left.minutes": "{{minutes}} min",
+  "left.now": "maintenant",
+  "refresh": "Actualiser",
+  "refreshing": "Actualisation…",
+  "updated.now": "À l'instant",
+  "updated.ago": "Mis à jour il y a {{time}}",
+  "error": "Indisponible : {{message}}",
+  "error.noCredential": "Aucune clé pour ce fournisseur",
+  "empty": "Aucune fenêtre signalée"
+}

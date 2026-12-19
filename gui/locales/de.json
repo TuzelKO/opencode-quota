@@ -1,0 +1,22 @@
+{
+  "tab.title": "Kontingent",
+  "menu.title": "Anbieter-Kontingent",
+  "ring.title": "{{provider}} · {{percent}}% verbraucht · Zurücksetzung in {{time}}",
+  "ring.none": "Keine Kontingentdaten für diesen Anbieter",
+  "window.5h": "5 Stunden",
+  "window.week": "Woche",
+  "window.month": "Monat",
+  "window.topup": "Aufladung",
+  "window.used": "{{used}} von {{limit}}",
+  "left.days": "{{days}} T {{hours}} Std.",
+  "left.hours": "{{hours}} Std. {{minutes}} Min.",
+  "left.minutes": "{{minutes}} Min.",
+  "left.now": "jetzt",
+  "refresh": "Aktualisieren",
+  "refreshing": "Wird aktualisiert…",
+  "updated.now": "Gerade aktualisiert",
+  "updated.ago": "Vor {{time}} aktualisiert",
+  "error": "Nicht verfügbar: {{message}}",
+  "error.noCredential": "Kein Schlüssel für diesen Anbieter",
+  "empty": "Keine Fenster gemeldet"
+}

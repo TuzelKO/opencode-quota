@@ -1,0 +1,22 @@
+{
+  "tab.title": "Quota",
+  "menu.title": "Provider quota",
+  "ring.title": "{{provider}} · {{percent}}% used · resets in {{time}}",
+  "ring.none": "No quota data for this provider",
+  "window.5h": "5 hours",
+  "window.week": "Week",
+  "window.month": "Month",
+  "window.topup": "Top-up",
+  "window.used": "{{used}} of {{limit}}",
+  "left.days": "{{days}}d {{hours}}h",
+  "left.hours": "{{hours}}h {{minutes}}m",
+  "left.minutes": "{{minutes}}m",
+  "left.now": "now",
+  "refresh": "Refresh",
+  "refreshing": "Refreshing…",
+  "updated.now": "Updated just now",
+  "updated.ago": "Updated {{time}} ago",
+  "error": "Unavailable: {{message}}",
+  "error.noCredential": "No credential for this provider",
+  "empty": "No windows reported"
+}

@@ -1,0 +1,22 @@
+{
+  "tab.title": "配额",
+  "menu.title": "服务商配额",
+  "ring.title": "{{provider}} · 已用 {{percent}}% · {{time}} 后重置",
+  "ring.none": "该服务商没有配额数据",
+  "window.5h": "5 小时",
+  "window.week": "每周",
+  "window.month": "每月",
+  "window.topup": "加油包",
+  "window.used": "{{used}} / {{limit}}",
+  "left.days": "{{days}} 天 {{hours}} 小时",
+  "left.hours": "{{hours}} 小时 {{minutes}} 分钟",
+  "left.minutes": "{{minutes}} 分钟",
+  "left.now": "现在",
+  "refresh": "刷新",
+  "refreshing": "正在刷新…",
+  "updated.now": "刚刚更新",
+  "updated.ago": "{{time}} 前更新",
+  "error": "不可用：{{message}}",
+  "error.noCredential": "该服务商没有密钥",
+  "empty": "服务商未返回任何窗口"
+}
