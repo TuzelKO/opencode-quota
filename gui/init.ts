@@ -90,14 +90,14 @@ const toneColor = (percent?: number): SemanticToken => {
   const tone = toneOf(percent)
   if (tone === "danger") return "status-danger"
   if (tone === "warning") return "status-warning"
-  return "text-muted"
+  return "text-strong"
 }
 
-const barTone = (percent?: number): "neutral" | "warning" | "danger" => {
+const barTone = (percent?: number): "accent" | "warning" | "danger" => {
   const tone = toneOf(percent)
   if (tone === "danger") return "danger"
   if (tone === "warning") return "warning"
-  return "neutral"
+  return "accent"
 }
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
@@ -148,7 +148,26 @@ export default plugin.defineWindow((ctx) => {
   }
 
   const percentText = (value?: number) => (value === undefined ? "—" : `${i18n.Number(Math.round(value))}%`)
-  const compactNumber = (value: number) => i18n.Number(value, { notation: "compact", maxFraction: 1 })
+  const compactNumber = (value: number) => {
+    const locale = i18n.Locale().id
+    const chinese = locale === "zh" || locale === "zht"
+    const units = chinese
+      ? [
+          { limit: 1e12, suffix: locale === "zh" ? "万亿" : "兆" },
+          { limit: 1e8, suffix: locale === "zh" ? "亿" : "億" },
+          { limit: 1e4, suffix: "万" },
+        ]
+      : [
+          { limit: 1e12, suffix: { en: "T", ru: "трлн", de: "Bio.", fr: "mld" }[locale] ?? "T" },
+          { limit: 1e9, suffix: { en: "B", ru: "млрд", de: "Mrd.", fr: "md" }[locale] ?? "B" },
+          { limit: 1e6, suffix: { en: "M", ru: "млн", de: "Mio.", fr: "m" }[locale] ?? "M" },
+          { limit: 1e3, suffix: { en: "k", ru: "тыс.", de: "Tsd.", fr: "k" }[locale] ?? "k" },
+        ]
+    const unit = units.find((item) => Math.abs(value) >= item.limit)
+    if (!unit) return i18n.Number(value, { maxFraction: 1 })
+    const number = i18n.Number(value / unit.limit, { maxFraction: 1 })
+    return chinese || locale === "en" ? `${number}${unit.suffix}` : `${number} ${unit.suffix}`
+  }
 
   const scopeKeyOf = (serverId: string, directory: string) => JSON.stringify([serverId, directory])
   const sessionKeyOf = (session: Session) => `${scopeKeyOf(session.serverId, session.directory)}\n${session.id}`
@@ -428,16 +447,31 @@ export default plugin.defineWindow((ctx) => {
         : ""
     const reset = item.resetsAt ? formatLeft(item.resetsAt - at) : ""
     const percent = percentText(item.percent)
-    return ui.col({ key: item.id, w: "full", gap: 6, py: 8 }, [
+    return ui.col({ key: item.id, w: "full", gap: 8, py: 10 }, [
       ui.row({ w: "full", align: "center", justify: "between", gap: 8 }, [
-        ui.text(label, { weight: "medium", grow: 1, shrink: true, minW: 0, noWrap: true, truncate: true }),
-        ui.text(percent, { size: 11, color: toneColor(item.percent), tabular: true, noWrap: true }),
+        ui.text(label, {
+          size: 14,
+          weight: "medium",
+          color: "text-strong",
+          grow: 1,
+          shrink: true,
+          minW: 0,
+          noWrap: true,
+          truncate: true,
+        }),
+        ui.text(percent, {
+          size: 13,
+          weight: "semibold",
+          color: toneColor(item.percent),
+          tabular: true,
+          noWrap: true,
+        }),
       ]),
       ui.progressBar({
         value: clamp(item.percent),
         max: 100,
         tone: barTone(item.percent),
-        height: 4,
+        height: 6,
         w: "full",
         label: `${label} ${percent}`,
       }),
@@ -445,8 +479,8 @@ export default plugin.defineWindow((ctx) => {
         ? [
             ui.row({ w: "full", align: "center", justify: "between", gap: 8 }, [
               ui.text(used, {
-                size: 11,
-                color: "text-weaker",
+                size: 12,
+                color: "text-muted",
                 tabular: true,
                 grow: 1,
                 shrink: true,
@@ -454,7 +488,7 @@ export default plugin.defineWindow((ctx) => {
                 noWrap: true,
                 truncate: true,
               }),
-              ui.text(reset, { size: 11, color: "text-weaker", tabular: true, noWrap: true }),
+              ui.text(reset, { size: 12, color: "text-muted", tabular: true, noWrap: true }),
             ]),
           ]
         : []),
@@ -482,25 +516,25 @@ export default plugin.defineWindow((ctx) => {
           body.push(windowNode(item, at))
         })
       } else if (!error) {
-        body.push(ui.text(i18n.T("empty"), { size: 12, color: "text-muted", py: 4 }))
+        body.push(ui.text(i18n.T("empty"), { size: 13, color: "text-muted", py: 5 }))
       }
       if (error) {
         body.push(
           ui.text(
             error === "no credential" ? i18n.T("error.noCredential") : i18n.T("error", { message: error }),
-            { size: 11, color: "status-danger", py: 4 },
+            { size: 12, color: "status-danger", py: 5 },
           ),
         )
       }
     }
-    const segments: UiRichItem[] = [{ text: nameOf(scope, providerID), weight: "medium" }]
-    if (plan) segments.push({ text: ` | ${plan}`, color: "text-muted" })
+    const segments: UiRichItem[] = [{ text: nameOf(scope, providerID), weight: "semibold" }]
+    if (plan) segments.push({ text: ` | ${plan}`, color: "text-muted", size: 13 })
     return ui.frame(
       {
         key: providerID,
         w: "full",
         border: "border-weak",
-        radius: 8,
+        radius: 10,
         fill: expanded ? "surface-2" : "surface-1",
         clip: true,
         direction: "col",
@@ -512,8 +546,8 @@ export default plugin.defineWindow((ctx) => {
             w: "full",
             align: "center",
             gap: 8,
-            px: 12,
-            py: 10,
+            px: 14,
+            py: 12,
             hover: "surface-hover",
             press: "surface-press",
             role: "button",
@@ -526,18 +560,27 @@ export default plugin.defineWindow((ctx) => {
           },
           [
             ringNode(small?.percent, pending, 16),
-            ui.rich(segments, { grow: 1, shrink: true, minW: 0, noWrap: true, truncate: true }),
+            ui.rich(segments, {
+              size: 14,
+              color: "text-strong",
+              grow: 1,
+              shrink: true,
+              minW: 0,
+              noWrap: true,
+              truncate: true,
+            }),
             ui.text(percentText(small?.percent), {
-              size: 11,
+              size: 14,
+              weight: "semibold",
               color: toneColor(small?.percent),
               tabular: true,
               noWrap: true,
             }),
-            ui.icon(expanded ? "chevron-down" : "chevron-right", { size: 14, color: "icon-weak" }),
+            ui.icon(expanded ? "chevron-down" : "chevron-right", { size: 16, color: "icon-weak" }),
           ],
         ),
         ...(expanded
-          ? [ui.col({ key: "body", w: "full", gap: 0, px: 12, pt: 6, pb: 4 }, body)]
+          ? [ui.col({ key: "body", w: "full", gap: 0, px: 14, pt: 8, pb: 8 }, body)]
           : []),
       ],
     )
@@ -555,11 +598,11 @@ export default plugin.defineWindow((ctx) => {
     const busy = refreshing(scope)
     const rpcError = Object.values(scope.rpcErrors)[0]
     return ui.col(
-      { key: "panel", w: "full", h: "full", gap: 12, px: 14, pt: 14, pb: 6, scrollY: true, color: "text-base" },
+      { key: "panel", w: "full", h: "full", gap: 14, px: 16, pt: 16, pb: 8, scrollY: true, color: "text-base" },
       [
         ui.row({ key: "top", w: "full", align: "center", justify: "between", gap: 8 }, [
           ui.text(statusFor(scope, at), {
-            size: 11,
+            size: 12,
             color: "text-muted",
             grow: 1,
             shrink: true,
@@ -580,7 +623,7 @@ export default plugin.defineWindow((ctx) => {
           }),
         ]),
         ...(rpcError
-          ? [ui.text(i18n.T("error", { message: rpcError }), { size: 11, color: "status-danger" })]
+          ? [ui.text(i18n.T("error", { message: rpcError }), { size: 12, color: "status-danger" })]
           : []),
         ...providersFor(scope, current).map((providerID) =>
           providerNode(view, scope, session, providerID, expanded === providerID, at),
@@ -621,7 +664,7 @@ export default plugin.defineWindow((ctx) => {
         ringNode(small?.percent, busy, 14),
         ...(compact
           ? []
-          : [ui.text(percentText(small?.percent), { size: 11, color: toneColor(small?.percent), tabular: true, noWrap: true })]),
+          : [ui.text(percentText(small?.percent), { size: 12, weight: "semibold", color: toneColor(small?.percent), tabular: true, noWrap: true })]),
       ],
     )
   }
