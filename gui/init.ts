@@ -93,10 +93,10 @@ const toneColor = (percent?: number): SemanticToken => {
   return "text-strong"
 }
 
-const barTone = (percent?: number): "accent" | "warning" | "danger" => {
+const barColor = (percent?: number): SemanticToken => {
   const tone = toneOf(percent)
-  if (tone === "danger") return "danger"
-  if (tone === "warning") return "warning"
+  if (tone === "danger") return "status-danger"
+  if (tone === "warning") return "status-warning"
   return "accent"
 }
 
@@ -467,14 +467,41 @@ export default plugin.defineWindow((ctx) => {
           noWrap: true,
         }),
       ]),
-      ui.progressBar({
-        value: clamp(item.percent),
-        max: 100,
-        tone: barTone(item.percent),
-        height: 6,
-        w: "full",
-        label: `${label} ${percent}`,
-      }),
+      ui.frame(
+        {
+          w: "full",
+          h: 6,
+          radius: 999,
+          fill: "surface-4",
+          clip: true,
+        },
+        [
+          ui.frame({
+            w: "full",
+            h: "full",
+            fill: barColor(item.percent),
+            opacity: 0.22,
+            pin: { left: 0, top: 0, right: 0, bottom: 0 },
+          }),
+          ui.frame({
+            w: `${clamp(item.percent)}%`,
+            h: "full",
+            radius: 999,
+            fill: barColor(item.percent),
+            pin: { left: 0, top: 0 },
+          }),
+          // The host progressBar supplies the progressbar role but no track color.
+          ui.progressBar({
+            value: clamp(item.percent),
+            max: 100,
+            tone: "accent",
+            height: 6,
+            opacity: 0,
+            label: `${label} ${percent}`,
+            pin: { left: 0, top: 0, right: 0, bottom: 0 },
+          }),
+        ],
+      ),
       ...(used || reset
         ? [
             ui.row({ w: "full", align: "center", justify: "between", gap: 8 }, [
